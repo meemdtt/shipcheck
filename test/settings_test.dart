@@ -52,6 +52,7 @@ void main() {
       'for every environment, or for none',
     ),
     'unknown skipped check': ('native_keys:', 'skip_checks: [app_id]\nnative_keys:', '"app_id" cannot be skipped'),
+    'reserved Dart word': ('  staging:', '  default:', 'Dart reserves it'),
     'bad YAML': ('environments:', 'environments: [', 'not valid YAML'),
   };
   cases.forEach((name, change) {

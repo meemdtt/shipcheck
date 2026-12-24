@@ -30,6 +30,7 @@ class Setup {
       if (android) 'android/',
       if (ios) 'ios/',
       '.gitignore',
+      Project.environmentsPath,
       if (!_hasVsCode) '.vscode/',
     ].join(', ')}');
     cli.confirm('Continue? [y/N]: ');
@@ -54,6 +55,7 @@ class Setup {
 
     cli.say('');
     cli.say('  ✓ Native flavors (flutter_flavorizr)');
+    project.writeEnvironments(settings);
     cli.say('  ✓ App names: ${locales.join(', ')}');
     if (settings.nativeKeys.isNotEmpty) {
       cli.say('  ✓ Native keys: ${settings.nativeKeys.join(', ')}');

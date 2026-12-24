@@ -75,6 +75,22 @@ void main() {
       expect(project.checkImages(staging).single, contains('not under assets'));
     });
 
+    test('prepare writes an enum with the environments from the YAML', () {
+      final yaml = validYaml.replaceFirst('  staging:', '''
+  pilot:
+    app_name: { default: Pilot, ar: Pilot, ar-EG: Pilot }
+    base_url: https://pilot.example.com
+    images: { logo: assets/staging.png }
+    colors: { primary: "#C77700" }
+  staging:''');
+      final three = Settings.parse(yaml);
+      project.prepare(three, three.environments['pilot']!, {'MAPS_KEY': 'x'});
+      final dart = project.file('lib/app_environment.g.dart').readAsStringSync();
+      expect(dart, contains('  production,\n  pilot,\n  staging;'));
+      // An unknown environment must never count as production.
+      expect(dart, contains("== 'pilot'\n      ? pilot\n      : staging;"));
+    });
+
     test('prepare writes the same key for Dart, Android and iOS', () {
       final packed = project.prepare(
         settings,

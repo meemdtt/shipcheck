@@ -10,6 +10,16 @@ import 'src/settings.dart';
 
 export 'src/packed.dart' show FlavorGuardError;
 
+/// How the app was built: the `debug` or `release` in `flavor_guard run` and
+/// `flavor_guard build`.
+enum AppMode {
+  debug,
+  release;
+
+  /// A constant set by the build, so there is nothing to switch by hand.
+  static const current = kDebugMode ? debug : release;
+}
+
 /// The settings of the environment this app was built for.
 abstract final class FlavorGuard {
   /// The environment's name, such as `staging`.

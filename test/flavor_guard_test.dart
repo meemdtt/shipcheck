@@ -34,6 +34,8 @@ void main() {
     }
   }
 
+  test('AppMode follows the build', () => expect(AppMode.current, AppMode.debug));
+
   testWidgets('a matching app starts and reads its settings', (_) async {
     install('com.example.app.staging');
     expect(await start(packed), isNull);

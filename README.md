@@ -34,7 +34,7 @@ dependencies:
   flavor_guard:
     git:
       url: https://github.com/meemdtt/flavor_guard.git
-      ref: v0.1.0   # stay on a version you have tested
+      ref: v0.2.0   # stay on a version you have tested
 
 dev_dependencies:
   flutter_flavorizr: ^2.4.2   # used by `setup`
@@ -245,19 +245,40 @@ If you already have a `firebase_options` file per environment, you can keep them
 
 ```dart
 await Firebase.initializeApp(
-  options: FlavorGuard.isProduction
-      ? production.DefaultFirebaseOptions.currentPlatform
-      : staging.DefaultFirebaseOptions.currentPlatform,
+  options: switch (AppEnvironment.current) {
+    AppEnvironment.production => production.DefaultFirebaseOptions.currentPlatform,
+    AppEnvironment.staging => staging.DefaultFirebaseOptions.currentPlatform,
+  },
 );
 ```
 
-`isProduction` and `environment` are constants, so a release build leaves the other environment's options out. Use them directly in the condition, as above.
+`AppEnvironment` is explained [below](#use-it-in-your-app).
 
 ## Use it in your app
 
+Two enums say what the app was built as:
+
 ```dart
-FlavorGuard.environment;           // 'staging'
-FlavorGuard.isProduction;          // false
+import 'package:flavor_guard/flavor_guard.dart';
+import 'package:my_app/app_environment.g.dart';
+
+AppEnvironment.current; // production, staging, and any others in your YAML
+AppMode.current;        // debug or release
+
+if (AppEnvironment.current == AppEnvironment.production &&
+    AppMode.current == AppMode.release) {
+  startAnalytics();
+}
+```
+
+- `AppEnvironment` is generated in `lib/app_environment.g.dart` from the environments in `flavor_guard.yaml`. `setup`, `prepare`, `run` and `build` update it. Commit it.
+- `AppMode` is the `debug` or `release` you type in `run` and `build`. Profile builds count as release.
+- Both are constants set by the build, so there is nothing to switch by hand.
+- With a `switch`, Dart shows you every place to update when you add an environment.
+
+The settings of the current environment:
+
+```dart
 FlavorGuard.baseUrl;               // 'https://staging.example.com'
 FlavorGuard.image('logo');         // 'assets/logos/staging.png'
 FlavorGuard.color('primary');      // Color(0xFFC77700)
@@ -428,7 +449,7 @@ App names per language, native keys and Firebase files stay as you set them up t
 
 - It can't know which build numbers the App Store or Google Play already used.
 - Images from other environments are still in the app if your assets folder includes them. Use Flutter's [assets per flavor](https://docs.flutter.dev/deployment/flavors) to leave them out.
-- It doesn't upload to stores or create icons.
+- It doesn't upload to stores or create icons and splash screens. The [AI guide](docs/install-with-ai.md#5-icons-and-splash-screens) shows which tools to use for each environment.
 - It asks questions while building, so it doesn't run on CI yet.
 - Debug files are checked for app ID and version only.
 

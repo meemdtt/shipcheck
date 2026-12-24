@@ -1,6 +1,6 @@
 name: flavor_guard
 description: Stops a Flutter app from being released with the wrong environment's settings.
-version: 0.1.0
+version: 0.2.0
 repository: https://github.com/meemdtt/flavor_guard
 
 environment:

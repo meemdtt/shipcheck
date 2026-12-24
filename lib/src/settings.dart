@@ -74,6 +74,15 @@ final keyName = RegExp(r'^[A-Za-z_][A-Za-z0-9_]*$');
 // Gradle rejects these as flavor names, or they clash with build types.
 const _reservedNames = {'main', 'debug', 'release', 'profile'};
 
+// Environment names become the values of a Dart enum.
+const _dartWords = {
+  'assert', 'await', 'break', 'case', 'catch', 'class', 'const', 'continue', //
+  'current', 'default', 'do', 'else', 'enum', 'extends', 'false', 'final',
+  'finally', 'for', 'if', 'in', 'index', 'is', 'new', 'null', 'rethrow',
+  'return', 'super', 'switch', 'this', 'throw', 'true', 'try', 'values', 'var',
+  'void', 'while', 'with', 'yield',
+};
+
 // These end up unescaped in Gradle, XML and Xcode files.
 final _unsafeInAppName = RegExp(r'''["'\\$\n]|//''');
 
@@ -119,6 +128,10 @@ class _Parser {
           'environment name "$name" cannot be used: use lowercase letters and '
           'digits, not starting with "test", and not ${_reservedNames.join(', ')}',
         );
+        return;
+      }
+      if (_dartWords.contains(name)) {
+        problems.add('environment name "$name" cannot be used: Dart reserves it');
         return;
       }
       environments[name] = _environment(name, _map(name, value), production);
