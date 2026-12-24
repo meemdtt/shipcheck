@@ -1,0 +1,7 @@
+#include? "Pods/Target Support Files/Pods-Runner/Pods-Runner.debug.xcconfig"
+#include "Generated.xcconfig"
+
+ASSET_PREFIX=staging
+BUNDLE_NAME=My App Staging
+BUNDLE_DISPLAY_NAME=My App Staging
+#include? "flavor_guard/staging.xcconfig"

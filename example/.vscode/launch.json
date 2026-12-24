@@ -1,0 +1,29 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "production debug",
+      "type": "dart",
+      "request": "launch",
+      "flutterMode": "debug",
+      "preLaunchTask": "flavor_guard: production",
+      "args": [
+        "--flavor",
+        "production",
+        "--dart-define-from-file=.dart_tool/flavor_guard/production.json"
+      ]
+    },
+    {
+      "name": "staging debug",
+      "type": "dart",
+      "request": "launch",
+      "flutterMode": "debug",
+      "preLaunchTask": "flavor_guard: staging",
+      "args": [
+        "--flavor",
+        "staging",
+        "--dart-define-from-file=.dart_tool/flavor_guard/staging.json"
+      ]
+    }
+  ]
+}

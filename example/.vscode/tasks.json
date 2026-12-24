@@ -1,0 +1,17 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "flavor_guard: production",
+      "type": "shell",
+      "command": "dart run flavor_guard prepare production",
+      "problemMatcher": []
+    },
+    {
+      "label": "flavor_guard: staging",
+      "type": "shell",
+      "command": "dart run flavor_guard prepare staging",
+      "problemMatcher": []
+    }
+  ]
+}

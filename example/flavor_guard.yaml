@@ -1,0 +1,26 @@
+native_keys: [MAPS_KEY]
+
+environments:
+  production:
+    app_name:
+      default: My App
+      ar: تطبيقي
+      ar-EG: تطبيقي مصر
+    android_id: com.example.guarded
+    ios_id: com.example.guarded
+    base_url: https://api.example.com
+    images:
+      logo: assets/production.png
+    colors:
+      primary: "#0A7D5A"
+
+  staging:
+    app_name:
+      default: My App Staging
+      ar: تجريبي
+      ar-EG: تجريبي مصر
+    base_url: https://staging.example.com
+    images:
+      logo: assets/staging.png
+    colors:
+      primary: "#C77700"

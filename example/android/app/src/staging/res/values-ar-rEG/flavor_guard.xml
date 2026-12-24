@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by flavor_guard setup. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- The default name is in flavorizr's Gradle file, where lint cannot see it. -->
+    <string name="app_name" tools:ignore="ExtraTranslation">تجريبي مصر</string>
+</resources>
